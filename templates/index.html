@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Largest File</h1>
+<p><b>Filename:</b> <span id="filename">--</span></p>
+<p><b>Size:</b> <span id="size">--</span></p>
+<p><b>Updated:</b> <span id="timestamp">--</span></p>
+<script>
+async function refresh(){
+  const r=await fetch("/latest");
+  const j=await r.json();
+  document.getElementById("filename").innerText=j.filename||"--";
+  document.getElementById("size").innerText=j.size_bytes||"--";
+  document.getElementById("timestamp").innerText=j.timestamp_iso||"--";
+}
+setInterval(refresh,2000);
+refresh();
+</script>
+</body>
+</html>
